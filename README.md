@@ -1,91 +1,84 @@
-# PrinterApp Bluetooth - Impresora Xprinter 58mm
+# Aplicación de Impresión Local
 
-Aplicación React Native para imprimir tickets en impresora Xprinter de 58mm vía Bluetooth.
+Aplicación React Native simple para imprimir desde tablets a impresoras en la misma red local.
 
-## Características
+## 📍 Ubicación del Proyecto
 
-- ✅ Conexión Bluetooth con impresoras Xprinter
-- ✅ Escaneo de dispositivos Bluetooth
-- ✅ Impresión de tickets en formato 58mm
-- ✅ Comandos ESC/POS optimizados para impresoras térmicas
-- ✅ Soporte iOS y Android
+El proyecto está ubicado en: **`/Users/maornelas/PrinterApp`**
 
-## Requisitos
+## ✨ Características
 
-- Node.js >= 20
-- React Native 0.82.1
-- iOS: Xcode 15+
-- Android: Android Studio con SDK 24+
+- ✅ Una sola pantalla con botón de imprimir
+- ✅ Configuración de IP y puerto de la impresora
+- ✅ Funciona en Android e iOS
+- ✅ Conexión directa en red local (más seguro, no expone la red)
 
-## Instalación
+## 🚀 Instalación y Uso
+
+### 1. Instalar dependencias
 
 ```bash
-# Instalar dependencias
+cd /Users/maornelas/PrinterApp
 npm install
-
-# iOS - Instalar CocoaPods
-cd ios
-pod install
-cd ..
 ```
 
-## Configuración
-
-### iOS
-
-Los permisos de Bluetooth ya están configurados en `Info.plist`:
-- `NSBluetoothAlwaysUsageDescription`
-- `NSBluetoothPeripheralUsageDescription`
-- `NSLocationWhenInUseUsageDescription`
-
-### Android
-
-Los permisos de Bluetooth ya están configurados en `AndroidManifest.xml`:
-- `BLUETOOTH`
-- `BLUETOOTH_ADMIN`
-- `BLUETOOTH_CONNECT`
-- `BLUETOOTH_SCAN`
-- `ACCESS_FINE_LOCATION`
-- `ACCESS_COARSE_LOCATION`
-
-## Uso
-
-1. **Abrir la aplicación**
-2. **Emparejar la impresora** en la configuración de Bluetooth del dispositivo
-3. **Conectar** desde la app (los dispositivos emparejados aparecerán automáticamente)
-4. **Escanear** para encontrar dispositivos cercanos si no está emparejado
-5. **Imprimir** usando el botón de "Impresión de Prueba"
-
-## Formato de Impresión
-
-La aplicación está configurada para impresoras de **58mm** (más estrechas que las de 80mm).
-
-Los comandos ESC/POS están optimizados para:
-- Ancho de papel: 58mm
-- Formato de texto ajustado
-- Espaciado optimizado
-
-## Desarrollo
+### 2. Para Android
 
 ```bash
-# Iniciar Metro bundler
-npm start
-
-# Ejecutar en iOS
-npm run ios
-
-# Ejecutar en Android
+# Asegúrate de tener un emulador Android corriendo o un dispositivo conectado
 npm run android
 ```
 
-## Notas
+### 3. Para iOS
 
-- Asegúrate de que la impresora esté encendida y en modo Bluetooth
-- La impresora debe estar emparejada antes de conectarse
-- En Android 12+, se requieren permisos de ubicación para escanear Bluetooth
+```bash
+cd ios
+pod install
+cd ..
+npm run ios
+```
 
-## Dependencias
+## 📱 Configuración en la App
 
-- `react-native-bluetooth-classic`: Conexión Bluetooth
-- `react-native-permissions`: Manejo de permisos
-- `react-native-safe-area-context`: Manejo de áreas seguras
+1. Abre la aplicación en tu tablet
+2. Ingresa la **IP de la impresora**: `192.168.1.26`
+3. Ingresa el **puerto**: `9100`
+4. **Asegúrate de que la tablet esté en la misma red WiFi que la impresora**
+5. Presiona el botón **"Imprimir"**
+
+## 🔧 Requisitos
+
+- Node.js 16+
+- React Native CLI
+- Android Studio (para Android) o Xcode (para iOS)
+- Tablet conectada a la misma red WiFi que la impresora
+
+## 🐛 Solución de Problemas
+
+### Error de conexión
+
+- ✅ Verifica que la tablet esté en la misma red WiFi
+- ✅ Verifica que la IP sea correcta (`192.168.1.26`)
+- ✅ Verifica que el puerto sea correcto (`9100`)
+- ✅ Asegúrate de que la impresora esté encendida
+- ✅ Prueba hacer ping a la impresora desde la tablet
+
+### La app no compila
+
+- Ejecuta `npm install` de nuevo
+- Para Android: `cd android && ./gradlew clean && cd ..`
+- Para iOS: `cd ios && pod install && cd ..`
+
+## 🔒 Seguridad
+
+✅ **Ventajas de esta solución:**
+- No expone tu red a internet
+- No requiere DMZ o Port Forwarding
+- Conexión directa en red local
+- Más seguro que exponer la impresora públicamente
+
+## 📝 Notas Técnicas
+
+- La aplicación usa el protocolo RAW (puerto 9100) que es el estándar para impresoras de red
+- Funciona con impresoras que soporten el puerto RAW TCP
+- Compatible con impresoras térmicas y de inyección de tinta

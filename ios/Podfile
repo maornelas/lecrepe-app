@@ -14,7 +14,7 @@ if linkage != nil
   use_frameworks! :linkage => linkage.to_sym
 end
 
-target 'PrinterAppBluetooth' do
+target 'lecrepe-app' do
   config = use_native_modules!
 
   use_react_native!(
@@ -30,15 +30,5 @@ target 'PrinterAppBluetooth' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
-    
-    # Fix for react-native-bluetooth-classic modulemap issue
-    installer.pods_project.targets.each do |target|
-      if target.name == 'react-native-bluetooth-classic'
-        target.build_configurations.each do |config|
-          # Ensure modulemap is properly configured
-          config.build_settings['MODULEMAP_FILE'] = 'Headers/Public/react_native_bluetooth_classic/react-native-bluetooth-classic.modulemap'
-        end
-      end
-    end
   end
 end
